@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --primary: #1e40af;
+      --secondary: #0f766e;
+      --accent: #dc2626;
+      --dark: #0f172a;
+      --light: #f8fafc;
+      --border: #e2e8f0;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      direction: rtl;
+    }
+
+    .admin-wrapper {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: white;
+      padding: 2rem 1.5rem;
+      position: fixed;
+      width: 250px;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .sidebar-logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .sidebar-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .menu-item {
+      padding: 12px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .menu-item:hover,
+    .menu-item.active {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Main Content */
+    .main-content {
+      margin-right: 250px;
+      padding: 2rem;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .header h1 {
+      font-size: 1.8rem;
+    }
+
+    .logout-btn {
+      padding: 10px 20px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .logout-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .stat-icon {
+      font-size: 2rem;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+    }
+
+    .stat-icon.primary {
+      background: rgba(30, 64, 175, 0.1);
+      color: var(--primary);
+    }
+
+    .stat-icon.secondary {
+      background: rgba(15, 118, 110, 0.1);
+      color: var(--secondary);
+    }
+
+    .stat-icon.accent {
+      background: rgba(220, 38, 38, 0.1);
+      color: var(--accent);
+    }
+
+    .stat-info h3 {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-info .stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    /* Products Section */
+    .content-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .card-header h2 {
+      font-size: 1.5rem;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .btn-danger {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-small {
+      padding: 6px 12px;
+      font-size: 0.85rem;
+    }
+
+    /* Products Table */
+    .products-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .products-table th {
+      background: var(--light);
+      padding: 12px;
+      text-align: right;
+      font-weight: 600;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .products-table td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .product-row:hover {
+      background: var(--light);
+    }
+
+    .product-image {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .form-actions button {
+      flex: 1;
+    }
+
+    .btn-cancel {
+      background: var(--light);
+      color: var(--dark);
+      border: 1px solid var(--border);
+    }
+
+    .btn-cancel:hover {
+      background: var(--border);
+    }
+
+    @media (max-width: 768px) {
+      .admin-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        padding: 1rem;
+      }
+
+      .main-content {
+        margin-right: 0;
+        padding: 1rem;
+      }
+
+      .products-table {
+        font-size: 0.85rem;
+      }
+
+      .products-table th,
+      .products-table td {
+        padding: 8px;
+      }
+    }
+  </style>
+  <title>پنل مدیریت - الیتــــــــــــــه</title>
+</head>
+<body>
+  <!-- Check if logged in -->
+  <script>
+    if (!sessionStorage.getItem('adminLoggedIn')) {
+      window.location.href = '/admin/login-premium.html';
+    }
+  </script>
+
+  <div class="admin-wrapper">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">⚡ ÉLITÉ</div>
+      <div class="sidebar-menu">
+        <div class="menu-item active" onclick="switchTab('dashboard')">
+          <i class="fas fa-chart-line"></i> داشبورد
+        </div>
+        <div class="menu-item" onclick="switchTab('products')">
+          <i class="fas fa-box"></i> محصولات
+        </div>
+        <div class="menu-item" onclick="switchTab('orders')">
+          <i class="fas fa-shopping-cart"></i> سفارش‌ها
+        </div>
+        <div class="menu-item" onclick="logout()">
+          <i class="fas fa-sign-out-alt"></i> خروج
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Header -->
+      <div class="header">
+        <h1 id="pageTitle">داشبورد</h1>
+        <button class="logout-btn" onclick="logout()">
+          <i class="fas fa-sign-out-alt"></i> خروج
+        </button>
+      </div>
+
+      <!-- Dashboard Tab -->
+      <div id="dashboard" class="tab-content">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon primary">
+              <i class="fas fa-shopping-bag"></i>
+            </div>
+            <div class="stat-info">
+              <h3>کل سفارش‌ها</h3>
+              <div class="stat-value">۲۸۵</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon secondary">
+              <i class="fas fa-box"></i>
+            </div>
+            <div class="stat-info">
+              <h3>محصولات</h3>
+              <div class="stat-value">۸</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon accent">
+              <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-info">
+              <h3>مشتری‌ها</h3>
+              <div class="stat-value">۱۲۳۴</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon primary">
+              <i class="fas fa-money-bill-wave"></i>
+            </div>
+            <div class="stat-info">
+              <h3>درآمد کل</h3>
+              <div class="stat-value">۲۱۳M ریال</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Products Tab -->
+      <div id="products" class="tab-content" style="display: none;">
+        <div class="content-card">
+          <div class="card-header">
+            <h2>مدیریت محصولات</h2>
+            <button class="btn btn-primary" onclick="openAddProduct()">
+              <i class="fas fa-plus"></i> افزودن محصول جدید
+            </button>
+          </div>
+          <table class="products-table">
+            <thead>
+              <tr>
+                <th>تصویر</th>
+                <th>نام محصول</th>
+                <th>دسته‌بندی</th>
+                <th>قیمت</th>
+                <th>موجودی</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="productsTableBody">
+              <!-- Products will be inserted here -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Orders Tab -->
+      <div id="orders" class="tab-content" style="display: none;">
+        <div class="content-card">
+          <div class="card-header">
+            <h2>سفارش‌های اخیر</h2>
+          </div>
+          <table class="products-table">
+            <thead>
+              <tr>
+                <th>شماره سفارش</th>
+                <th>مشتری</th>
+                <th>تاریخ</th>
+                <th>مبلغ</th>
+                <th>وضعیت</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="product-row">
+                <td>#ORDER001</td>
+                <td>علی محمدی</td>
+                <td>۱۴۰۴/۰۹/۱۵</td>
+                <td>۱,۲۳۴,۵۶۰ ریال</td>
+                <td><span style="background: #10b981; color: white; padding: 4px 8px; border-radius: 4px;">تکمیل شده</span></td>
+                <td><button class="btn btn-small" style="background: var(--light); color: var(--primary);">مشاهده</button></td>
+              </tr>
+              <tr class="product-row">
+                <td>#ORDER002</td>
+                <td>محمد رضایی</td>
+                <td>۱۴۰۴/۰۹/۱۴</td>
+                <td>۸۹۰,۰۰۰ ریال</td>
+                <td><span style="background: #f59e0b; color: white; padding: 4px 8px; border-radius: 4px;">در حال آماده‌سازی</span></td>
+                <td><button class="btn btn-small" style="background: var(--light); color: var(--primary);">مشاهده</button></td>
+              </tr>
+              <tr class="product-row">
+                <td>#ORDER003</td>
+                <td>فاطمه احمدی</td>
+                <td>۱۴۰۴/۰۹/۱۳</td>
+                <td>۲,۱۵۰,۰۰۰ ریال</td>
+                <td><span style="background: #3b82f6; color: white; padding: 4px 8px; border-radius: 4px;">ارسال شده</span></td>
+                <td><button class="btn btn-small" style="background: var(--light); color: var(--primary);">مشاهده</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Product Modal -->
+  <div class="modal" id="productModal">
+    <div class="modal-content">
+      <h2 id="modalTitle">افزودن محصول جدید</h2>
+      <form onsubmit="saveProduct(event)">
+        <div class="form-group">
+          <label>نام محصول *</label>
+          <input type="text" id="productName" required>
+        </div>
+        <div class="form-group">
+          <label>دسته‌بندی *</label>
+          <select id="productCategory" required>
+            <option value="">انتخاب کنید</option>
+            <option value="shirts">تیشرت</option>
+            <option value="pants">شلوار</option>
+            <option value="shoes">کفش</option>
+            <option value="accessories">اکسسوری</option>
+            <option value="outerwear">پالتو</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>قیمت (ریال) *</label>
+          <input type="number" id="productPrice" required>
+        </div>
+        <div class="form-group">
+          <label>موجودی *</label>
+          <input type="number" id="productStock" required>
+        </div>
+        <div class="form-group">
+          <label>توضیحات</label>
+          <textarea id="productDescription" rows="3"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-cancel" onclick="closeModal()">انصراف</button>
+          <button type="submit" class="btn btn-primary">ذخیره</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      { id: 1, name: 'تیشرت پنبه‌ای پریمیوم', category: 'shirts', price: 450000, stock: 25 },
+      { id: 2, name: 'شلوار جین فیت اسلیم', category: 'pants', price: 890000, stock: 18 },
+      { id: 3, name: 'کفش چرم آکسفورد', category: 'shoes', price: 1290000, stock: 12 },
+      { id: 4, name: 'ساعت مچی استیل', category: 'accessories', price: 1990000, stock: 8 },
+      { id: 5, name: 'بلیزر الیاف مخلوط', category: 'outerwear', price: 1690000, stock: 15 },
+      { id: 6, name: 'کفش اسنیکر کاژوال', category: 'shoes', price: 890000, stock: 30 },
+      { id: 7, name: 'کمربند چرم طبیعی', category: 'accessories', price: 390000, stock: 40 },
+      { id: 8, name: 'شلوار چینو', category: 'pants', price: 690000, stock: 22 }
+    ];
+
+    const categoryNames = {
+      'shirts': 'تیشرت',
+      'pants': 'شلوار',
+      'shoes': 'کفش',
+      'accessories': 'اکسسوری',
+      'outerwear': 'پالتو'
+    };
+
+    function switchTab(tabName) {
+      // Hide all tabs
+      document.querySelectorAll('.tab-content').forEach(tab => tab.style.display = 'none');
+      
+      // Show selected tab
+      document.getElementById(tabName).style.display = 'block';
+
+      // Update page title
+      const titles = {
+        'dashboard': 'داشبورد',
+        'products': 'مدیریت محصولات',
+        'orders': 'سفارش‌ها'
+      };
+      document.getElementById('pageTitle').textContent = titles[tabName];
+
+      // Update menu items
+      document.querySelectorAll('.menu-item').forEach(item => item.classList.remove('active'));
+      event.target.closest('.menu-item').classList.add('active');
+
+      // Load products table if products tab
+      if (tabName === 'products') {
+        loadProductsTable();
+      }
+    }
+
+    function loadProductsTable() {
+      const tbody = document.getElementById('productsTableBody');
+      tbody.innerHTML = products.map(product => `
+        <tr class="product-row">
+          <td><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=50&h=50&fit=crop" alt="Product" class="product-image"></td>
+          <td>${product.name}</td>
+          <td>${categoryNames[product.category]}</td>
+          <td>${product.price.toLocaleString('fa-IR')} ریال</td>
+          <td>${product.stock} عدد</td>
+          <td>
+            <div class="actions">
+              <button class="btn btn-small" onclick="editProduct(${product.id})" style="background: var(--primary); color: white;">ویرایش</button>
+              <button class="btn btn-small btn-danger" onclick="deleteProduct(${product.id})">حذف</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openAddProduct() {
+      document.getElementById('modalTitle').textContent = 'افزودن محصول جدید';
+      document.getElementById('productModal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('productModal').classList.remove('active');
+    }
+
+    function saveProduct(e) {
+      e.preventDefault();
+      alert('محصول با موفقیت ذخیره شد!');
+      closeModal();
+      loadProductsTable();
+    }
+
+    function editProduct(id) {
+      const product = products.find(p => p.id === id);
+      document.getElementById('modalTitle').textContent = 'ویرایش محصول';
+      document.getElementById('productName').value = product.name;
+      document.getElementById('productCategory').value = product.category;
+      document.getElementById('productPrice').value = product.price;
+      document.getElementById('productStock').value = product.stock;
+      document.getElementById('productModal').classList.add('active');
+    }
+
+    function deleteProduct(id) {
+      if (confirm('آیا مطمئن هستید؟')) {
+        const index = products.findIndex(p => p.id === id);
+        products.splice(index, 1);
+        loadProductsTable();
+        alert('محصول حذف شد!');
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem('adminLoggedIn');
+      window.location.href = '/admin/login-premium.html';
+    }
+
+    // Close modal when clicking outside
+    document.getElementById('productModal').addEventListener('click', (e) => {
+      if (e.target.id === 'productModal') {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>

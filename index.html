@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/style-premium.css">
+  <title>الیتــــــــــــــه - فروشگاه پوشاک پریمیوم مردانه</title>
+</head>
+<body>
+  <!-- Header Premium -->
+  <header class="premium-header">
+    <div class="header-top">
+      <div class="container-fluid">
+        <div class="header-announcement">
+          <i class="fas fa-truck"></i> ارسال رایگان برای سفارش های بیش از ۵۰۰ هزار تومان
+        </div>
+      </div>
+    </div>
+
+    <nav class="navbar-premium">
+      <div class="container-fluid">
+        <div class="navbar-content">
+          <div class="navbar-brand">
+            <a href="/" class="logo">⚡ ÉLITÉ</a>
+          </div>
+
+          <div class="search-bar-premium">
+            <div class="search-wrapper">
+              <input type="text" placeholder="جستجو برای محصولات..." class="search-input">
+              <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+          </div>
+
+          <div class="navbar-actions">
+            <button class="action-btn" onclick="toggleMobileMenu()">
+              <i class="fas fa-bars"></i>
+            </button>
+            <button class="action-btn" onclick="toggleWishlist()">
+              <i class="far fa-heart"></i>
+              <span class="badge" id="wishlistBadge">0</span>
+            </button>
+            <button class="action-btn" onclick="toggleCart()">
+              <i class="fas fa-shopping-bag"></i>
+              <span class="badge" id="cartBadge">0</span>
+            </button>
+            <button class="action-btn account-btn">
+              <i class="far fa-user"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="navbar-menu" id="navbarMenu">
+          <a href="#collections">کالکشن ها</a>
+          <a href="#brands">برندها</a>
+          <a href="#new">محصولات جدید</a>
+          <a href="#sale">حراج</a>
+          <a href="/admin/login-premium.html">مدیریت</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero-section">
+    <div class="hero-slide active">
+      <div class="hero-content">
+        <h1>کالکشن تابستان ۱۴۰۴</h1>
+        <p>۲۰% تخفیف بر روی تمام محصولات</p>
+        <button class="btn btn-hero" onclick="document.getElementById('shop').scrollIntoView()">مشاهده کالکشن</button>
+      </div>
+      <div class="hero-image">
+        <img src="img/summer2.jpg" alt="Hero">
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="categories-section" id="new">
+    <div class="container-fluid">
+      <div class="categories-grid">
+        <div class="category-card" onclick="filterByCategory('shirts')">
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300&h=300&fit=crop" alt="تیشرت">
+          <h3>تیشرت‌ها</h3>
+        </div>
+        <div class="category-card" onclick="filterByCategory('pants')">
+          <img src="https://images.unsplash.com/photo-1542272604-787c62e4a49c?w=300&h=300&fit=crop" alt="شلوار">
+          <h3>شلوارها</h3>
+        </div>
+        <div class="category-card" onclick="filterByCategory('shoes')">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&h=300&fit=crop" alt="کفش">
+          <h3>کفش‌ها</h3>
+        </div>
+        <div class="category-card" onclick="filterByCategory('accessories')">
+          <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=300&h=300&fit=crop" alt="اکسسوری">
+          <h3>اکسسوری</h3>
+        </div>
+        <div class="category-card" onclick="filterByCategory('outerwear')">
+          <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=300&h=300&fit=crop" alt="پالتو">
+          <h3>پالتوها</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brands Section -->
+  <section class="brands-section" id="brands">
+    <div class="container-fluid">
+      <h2>برندهای معروف</h2>
+      <div class="brands-grid">
+        <div class="brand-card" onclick="filterByBrand('prada')">
+          <div class="brand-logo">Prada</div>
+          <p>لوکس ایتالیایی</p>
+        </div>
+        <div class="brand-card" onclick="filterByBrand('gucci')">
+          <div class="brand-logo">Gucci</div>
+          <p>فشن فلورنسی</p>
+        </div>
+        <div class="brand-card" onclick="filterByBrand('armani')">
+          <div class="brand-logo">Armani</div>
+          <p>طراحی معاصر</p>
+        </div>
+        <div class="brand-card" onclick="filterByBrand('calvin-klein')">
+          <div class="brand-logo">Calvin Klein</div>
+          <p>انقلاب فشن</p>
+        </div>
+        <div class="brand-card" onclick="filterByBrand('prada')">
+          <div class="brand-logo">Dior</div>
+          <p>کلاسیک همیشگی</p>
+        </div>
+        <div class="brand-card" onclick="filterByBrand('gucci')">
+          <div class="brand-logo">Tommy Hilfiger</div>
+          <p>سبک آمریکایی</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Special Offers Section -->
+  <section class="special-offers-section" id="sale">
+    <div class="container-fluid">
+      <h2>پیشنهادهای ویژه</h2>
+      <div class="offers-grid">
+        <div class="offer-card offer-card-large" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); cursor: pointer;" onclick="showAllDiscountedProducts()">
+          <div class="offer-content">
+            <h3>بهترین قیمت</h3>
+            <p>تخفیف تا ۴۰% بر روی محصولات برتر</p>
+            <button class="btn" style="background: white; color: #667eea; border: none;">کاوش کنید</button>
+          </div>
+        </div>
+        <div class="offer-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); cursor: pointer;" onclick="showNewProducts()">
+          <div class="offer-content">
+            <h3>محصول جدید</h3>
+            <p>کالکشن بهار ۱۴۰۴</p>
+            <div class="offer-badge">جدید</div>
+          </div>
+        </div>
+        <div class="offer-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); cursor: pointer;" onclick="scrollToProducts()">
+          <div class="offer-content">
+            <h3>ارسال رایگان</h3>
+            <p>برای سفارش‌های بالای ۵۰۰K</p>
+            <div class="offer-badge">فعال</div>
+          </div>
+        </div>
+        <div class="offer-card" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); cursor: pointer;" onclick="renderProducts(productsDatabase)">
+          <div class="offer-content">
+            <h3>تمام محصولات</h3>
+            <p>همه محصولات و برندها</p>
+            <div class="offer-badge">تضمین</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Shop With Us -->
+  <section class="why-shop-section">
+    <div class="container-fluid">
+      <h2>چرا از ما خریداری کنید؟</h2>
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <i class="fas fa-medal"></i>
+          </div>
+          <h3>کیفیت اول</h3>
+          <p>تمام محصولات اصل و تضمین شده</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <h3>ارسال سریع</h3>
+          <p>تحویل تا ۲۴ ساعت در تهران</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <i class="fas fa-headset"></i>
+          </div>
+          <h3>پشتیبانی ۲۴/۷</h3>
+          <p>تیم خدمات مشتری همیشه آماده</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <i class="fas fa-lock"></i>
+          </div>
+          <h3>خرید امن</h3>
+          <p>پرداخت رمزگذاری و محفوظ</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <i class="fas fa-star"></i>
+          </div>
+          <h3>امتیاز ۴.۹/۵</h3>
+          <p>بیش از ۵۰۰۰ نظر مثبت</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <i class="fas fa-gift"></i>
+          </div>
+          <h3>برنامه وفاداری</h3>
+          <p>هر خرید، امتیاز و جوایز بگیرید</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Collections -->
+  <section class="featured-collections-section" id="collections">
+    <div class="container-fluid">
+      <h2>کالکشن‌های برتر</h2>
+      <div class="collections-grid">
+        <div class="collection-card" style="background: url('https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=500&h=600&fit=crop') center/cover; cursor: pointer;" onclick="filterByCategory('outerwear')">
+          <div class="collection-overlay">
+            <h3>کالکشن پاییز</h3>
+            <p>۱۲ محصول جدید</p>
+            <button class="btn" style="background: white; color: #0f172a;">مشاهده</button>
+          </div>
+        </div>
+        <div class="collection-card" style="background: url('https://images.unsplash.com/photo-1552062407-291817635baa?w=500&h=600&fit=crop') center/cover; cursor: pointer;" onclick="filterByCategory('shirts')">
+          <div class="collection-overlay">
+            <h3>کالکشن تابستان</h3>
+            <p>۱۸ محصول منتخب</p>
+            <button class="btn" style="background: white; color: #0f172a;">مشاهده</button>
+          </div>
+        </div>
+        <div class="collection-card" style="background: url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=600&fit=crop') center/cover; cursor: pointer;" onclick="filterByCategory('shoes')">
+          <div class="collection-overlay">
+            <h3>کالکشن اسپرت</h3>
+            <p>۹ محصول ورزشی</p>
+            <button class="btn" style="background: white; color: #0f172a;">مشاهده</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter Section -->
+  <section class="newsletter-section">
+    <div class="container-fluid">
+      <div class="newsletter-content">
+        <h2>با خبرنامه ما تماس بگیرید</h2>
+        <p>جدیدترین ترندها، تخفیف‌های ویژه و راهنمای فشن را دریافت کنید</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="آدرس ایمیل خود را وارد کنید" required>
+          <button class="btn" style="background: linear-gradient(135deg, #1e40af 0%, #0f766e 100%); color: white; border: none;">عضویت</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop Section with Filters -->
+  <section id="shop" class="shop-section">
+    <div class="container-fluid">
+      <div class="shop-header">
+        <h2>تمام محصولات</h2>
+        <div class="shop-controls">
+          <button class="filter-toggle" onclick="toggleFilters()">
+            <i class="fas fa-filter"></i> فیلترها
+          </button>
+          <select class="sort-select" onchange="handleSort(this.value)">
+            <option value="">مرتب‌سازی</option>
+            <option value="newest">جدیدترین</option>
+            <option value="popular">محبوب‌ترین</option>
+            <option value="price-low">قیمت: کم به زیاد</option>
+            <option value="price-high">قیمت: زیاد به کم</option>
+            <option value="rating">بیشترین امتیاز</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="shop-container">
+        <!-- Filters Sidebar -->
+        <aside class="filters-sidebar" id="filtersSidebar">
+          <div class="filter-section">
+            <h3>دسته‌بندی</h3>
+            <label><input type="checkbox" value="shirts" onchange="applyFilters()"> تیشرت‌ها</label>
+            <label><input type="checkbox" value="pants" onchange="applyFilters()"> شلوارها</label>
+            <label><input type="checkbox" value="shoes" onchange="applyFilters()"> کفش‌ها</label>
+            <label><input type="checkbox" value="accessories" onchange="applyFilters()"> اکسسوری</label>
+            <label><input type="checkbox" value="outerwear" onchange="applyFilters()"> پالتوها</label>
+          </div>
+
+          <div class="filter-section">
+            <h3>قیمت</h3>
+            <input type="range" min="0" max="5000000" value="5000000" class="price-range" id="priceRange" oninput="updatePriceLabel()">
+            <div class="price-label">تا <span id="priceLabel">۵۰۰۰۰۰۰</span> ریال</div>
+          </div>
+
+          <div class="filter-section">
+            <h3>رنگ</h3>
+            <div class="color-filter">
+              <label class="color-checkbox">
+                <input type="checkbox" value="black" onchange="applyFilters()">
+                <span class="color-swatch" style="background: #000;"></span>
+              </label>
+              <label class="color-checkbox">
+                <input type="checkbox" value="white" onchange="applyFilters()">
+                <span class="color-swatch" style="background: #fff; border: 1px solid #ccc;"></span>
+              </label>
+              <label class="color-checkbox">
+                <input type="checkbox" value="blue" onchange="applyFilters()">
+                <span class="color-swatch" style="background: #1e40af;"></span>
+              </label>
+              <label class="color-checkbox">
+                <input type="checkbox" value="red" onchange="applyFilters()">
+                <span class="color-swatch" style="background: #dc2626;"></span>
+              </label>
+              <label class="color-checkbox">
+                <input type="checkbox" value="gray" onchange="applyFilters()">
+                <span class="color-swatch" style="background: #6b7280;"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="filter-section">
+            <h3>برند</h3>
+            <label><input type="checkbox" value="prada" onchange="applyFilters()"> پرادا</label>
+            <label><input type="checkbox" value="gucci" onchange="applyFilters()"> گوچی</label>
+            <label><input type="checkbox" value="armani" onchange="applyFilters()"> آرمانی</label>
+            <label><input type="checkbox" value="calvin-klein" onchange="applyFilters()"> کالوین کلاین</label>
+          </div>
+
+          <div class="filter-section">
+            <h3>اندازه</h3>
+            <div class="size-filter">
+              <label><input type="checkbox" value="xs" onchange="applyFilters()"> XS</label>
+              <label><input type="checkbox" value="s" onchange="applyFilters()"> S</label>
+              <label><input type="checkbox" value="m" onchange="applyFilters()"> M</label>
+              <label><input type="checkbox" value="l" onchange="applyFilters()"> L</label>
+              <label><input type="checkbox" value="xl" onchange="applyFilters()"> XL</label>
+              <label><input type="checkbox" value="xxl" onchange="applyFilters()"> XXL</label>
+            </div>
+          </div>
+
+          <div class="filter-section">
+            <h3>امتیاز</h3>
+            <label><input type="checkbox" value="5" onchange="applyFilters()"> ⭐⭐⭐⭐⭐</label>
+            <label><input type="checkbox" value="4" onchange="applyFilters()"> ⭐⭐⭐⭐</label>
+            <label><input type="checkbox" value="3" onchange="applyFilters()"> ⭐⭐⭐</label>
+          </div>
+
+          <button class="btn btn-clear-filters" onclick="clearFilters()">پاک کردن فیلترها</button>
+        </aside>
+
+        <!-- Products Grid -->
+        <div class="products-container">
+          <div class="products-grid" id="productsGrid">
+            <div class="loading-spinner">
+              <i class="fas fa-spinner fa-spin"></i>
+              بارگذاری محصولات...
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart Sidebar -->
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2>سبد خریدها</h2>
+      <button class="close-btn" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="empty-state">
+        <i class="fas fa-shopping-bag"></i>
+        <p>سبد خریدها خالی است</p>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>جمع‌کل:</span>
+          <span id="cartTotal">۰ ریال</span>
+        </div>
+        <div class="summary-row discount" id="discountRow" style="display:none;">
+          <span>تخفیف:</span>
+          <span id="discountAmount">۰ ریال</span>
+        </div>
+      </div>
+      <button class="btn btn-checkout" onclick="goToCheckout()">تکمیل خرید</button>
+    </div>
+  </aside>
+
+  <!-- Wishlist Sidebar -->
+  <aside class="wishlist-sidebar" id="wishlistSidebar">
+    <div class="wishlist-header">
+      <h2>علاقه‌مندی‌ها</h2>
+      <button class="close-btn" onclick="toggleWishlist()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="wishlist-items" id="wishlistItems">
+      <div class="empty-state">
+        <i class="far fa-heart"></i>
+        <p>هنوز محصولی اضافه نکردید</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay" onclick="closeAllSidebars()"></div>
+
+
+
+
+<footer class="footer">
+  <div class="footer-top">
+
+    <div class="footer-section">
+      <h3>فروشگاه پوشاک کردانه</h3>
+      <p>ارائه‌دهنده بهترین پوشاک کردانه با جدیدترین مدل‌ها و بالاترین کیفیت.</p>
+    </div>
+
+    <div class="footer-section">
+      <h4>لینک‌های سریع</h4>
+      <ul>
+        <li><a href="#">خانه</a></li>
+        <li><a href="#">کالکشن‌ها</a></li>
+        <li><a href="#">برندها</a></li>
+        <li><a href="#">محصولات جدید</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4>پشتیبانی</h4>
+      <ul>
+        <li><a href="#">سوالات متداول</a></li>
+        <li><a href="#">شرایط بازگشت</a></li>
+        <li><a href="#">قوانین و مقررات</a></li>
+        <li><a href="#">تماس با ما</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4>شبکه‌های اجتماعی</h4>
+      <div class="socials">
+        <a href="#">📸 اینستاگرام</a>
+        <a href="#">📱 واتس‌اپ</a>
+        <a href="#">📘 تلگرام</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 فروشگاه پوشاک کردانه — تمامی حقوق محفوظ است.
+  </div>
+</footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <script src="/script-premium.js"></script>
+  
+
+
+
+
+
+
+
+</body>
+
+</html>

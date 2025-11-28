@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --primary: #1e40af;
+      --secondary: #0f766e;
+      --accent: #dc2626;
+      --dark: #0f172a;
+      --light: #f8fafc;
+      --border: #e2e8f0;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      direction: rtl;
+    }
+
+    .container-fluid {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: white;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+
+    .checkout-wrapper {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2rem;
+      padding: 2rem 0;
+    }
+
+    .checkout-form, .order-summary {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-section {
+      margin-bottom: 2rem;
+    }
+
+    .form-section h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .payment-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .payment-option {
+      position: relative;
+    }
+
+    .payment-option input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .payment-option label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 1rem;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .payment-option input:checked + label {
+      border-color: var(--primary);
+      background: rgba(30, 64, 175, 0.05);
+    }
+
+    .order-summary h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .order-item {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .order-item-image {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .order-item-details {
+      flex: 1;
+    }
+
+    .order-item-name {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .order-item-price {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .order-item-qty {
+      font-size: 0.85rem;
+      color: #666;
+      margin-top: 0.25rem;
+    }
+
+    .summary-section {
+      margin-bottom: 1.5rem;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    .summary-row.total {
+      border-top: 2px solid var(--border);
+      padding-top: 1rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-secondary {
+      background: var(--light);
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      margin-top: 1rem;
+    }
+
+    .success-message {
+      display: none;
+      padding: 2rem;
+      text-align: center;
+      background: white;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .success-message.show {
+      display: block;
+      grid-column: 1 / -1;
+    }
+
+    .success-message i {
+      font-size: 3rem;
+      color: var(--secondary);
+      margin-bottom: 1rem;
+    }
+
+    .promo-code {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .promo-code input {
+      flex: 1;
+    }
+
+    .promo-code button {
+      padding: 12px 24px;
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .promo-code button:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    @media (max-width: 768px) {
+      .checkout-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .payment-options {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <title>تسویه حساب - الیتــــــــــــــه</title>
+</head>
+<body>
+  <header>
+    <div class="container-fluid">
+      <div class="header-content">
+        <a href="/index.html" class="logo">⚡ ÉLITÉ</a>
+        <button class="back-btn" onclick="history.back()">
+          <i class="fas fa-arrow-left"></i> بازگشت
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section style="padding: 2rem 0;">
+    <div class="container-fluid">
+      <div class="checkout-wrapper">
+        <div class="checkout-form">
+          <form onsubmit="handleCheckout(event)">
+            <!-- Shipping Info -->
+            <div class="form-section">
+              <h3><i class="fas fa-map-marker-alt"></i> اطلاعات ارسال</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>نام و نام خانوادگی *</label>
+                  <input type="text" required>
+                </div>
+                <div class="form-group">
+                  <label>شماره تلفن *</label>
+                  <input type="tel" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>آدرس کامل *</label>
+                <textarea rows="3" required></textarea>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>شهر *</label>
+                  <input type="text" required>
+                </div>
+                <div class="form-group">
+                  <label>استان *</label>
+                  <select required>
+                    <option>تهران</option>
+                    <option>البرز</option>
+                    <option>قم</option>
+                    <option>خراسان رضوی</option>
+                    <option>اصفهان</option>
+                    <option>فارس</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>کد پستی *</label>
+                <input type="text" pattern="[0-9]{10}" required>
+              </div>
+            </div>
+
+            <!-- Billing Info -->
+            <div class="form-section">
+              <h3><i class="fas fa-credit-card"></i> اطلاعات پرداخت</h3>
+              <div class="form-group">
+                <label>نام کارتخانده *</label>
+                <input type="text" required>
+              </div>
+              <div class="form-group">
+                <label>شماره کارت *</label>
+                <input type="text" placeholder="1234 5678 9012 3456" maxlength="19" required>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>تاریخ انقضا *</label>
+                  <input type="text" placeholder="MM/YY" maxlength="5" required>
+                </div>
+                <div class="form-group">
+                  <label>CVV *</label>
+                  <input type="text" placeholder="123" maxlength="3" required>
+                </div>
+              </div>
+            </div>
+
+            <!-- Delivery Method -->
+            <div class="form-section">
+              <h3><i class="fas fa-truck"></i> روش ارسال</h3>
+              <div class="payment-options">
+                <div class="payment-option">
+                  <input type="radio" id="standard" name="delivery" value="standard" checked>
+                  <label for="standard">
+                    <i class="fas fa-shipping-fast"></i>
+                    <div>
+                      <div>تحویل استاندارد</div>
+                      <div style="font-size: 0.8rem; color: #666;">۳-۵ روز کاری</div>
+                    </div>
+                  </label>
+                </div>
+                <div class="payment-option">
+                  <input type="radio" id="express" name="delivery" value="express">
+                  <label for="express">
+                    <i class="fas fa-bolt"></i>
+                    <div>
+                      <div>تحویل فوری</div>
+                      <div style="font-size: 0.8rem; color: #666;">۱-۲ روز کاری</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-check"></i> تکمیل خرید
+            </button>
+          </form>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="order-summary">
+          <h3>خلاصه سفارش</h3>
+          <div id="orderItems"></div>
+
+          <div class="summary-section">
+            <div class="promo-code">
+              <input type="text" placeholder="کد تخفیف">
+              <button>اعمال</button>
+            </div>
+            <div class="summary-row">
+              <span>جمع‌کل:</span>
+              <span id="subtotal">۰ ریال</span>
+            </div>
+            <div class="summary-row">
+              <span>هزینه ارسال:</span>
+              <span id="shipping">۰ ریال</span>
+            </div>
+            <div class="summary-row">
+              <span>مالیات:</span>
+              <span id="tax">۰ ریال</span>
+            </div>
+            <div class="summary-row total">
+              <span>جمع کل:</span>
+              <span id="total">۰ ریال</span>
+            </div>
+          </div>
+
+          <div style="padding: 1rem; background: rgba(30, 64, 175, 0.05); border-radius: 8px; margin-top: 1.5rem;">
+            <p style="font-size: 0.85rem; color: #666; line-height: 1.6;">
+              <i class="fas fa-lock" style="color: var(--primary);"></i>
+              پرداخت شما کاملاً امن و رمزگذاری شده است. ما هیچ اطلاعات کارت بانکی را ذخیره نمی‌کنیم.
+            </p>
+          </div>
+        </div>
+
+        <div class="success-message" id="successMessage">
+          <i class="fas fa-check-circle"></i>
+          <h2 style="margin-bottom: 1rem;">سفارش شما با موفقیت ثبت شد!</h2>
+          <p style="color: #666; margin-bottom: 1.5rem;">شماره پیگیری: <strong>#ORDER123456</strong></p>
+          <a href="/index-premium.html" class="btn btn-primary">بازگشت به فروشگاه</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      displayOrderSummary(cart);
+    });
+
+    function displayOrderSummary(cart) {
+      const orderItems = document.getElementById('orderItems');
+      let subtotal = 0;
+
+      orderItems.innerHTML = cart.map(item => {
+        const itemTotal = item.price * item.quantity;
+        subtotal += itemTotal;
+        return `
+          <div class="order-item">
+            <img src="${item.image}" alt="${item.name}" class="order-item-image">
+            <div class="order-item-details">
+              <div class="order-item-name">${item.name}</div>
+              <div class="order-item-price">${item.price.toLocaleString('fa-IR')} ریال</div>
+              <div class="order-item-qty">تعداد: ${item.quantity}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const shipping = subtotal > 500000 ? 0 : 50000;
+      const tax = Math.floor(subtotal * 0.09);
+      const total = subtotal + shipping + tax;
+
+      document.getElementById('subtotal').textContent = subtotal.toLocaleString('fa-IR') + ' ریال';
+      document.getElementById('shipping').textContent = shipping.toLocaleString('fa-IR') + ' ریال';
+      document.getElementById('tax').textContent = tax.toLocaleString('fa-IR') + ' ریال';
+      document.getElementById('total').textContent = total.toLocaleString('fa-IR') + ' ریال';
+    }
+
+    function handleCheckout(e) {
+      e.preventDefault();
+      
+      // Show success message
+      document.querySelector('.checkout-wrapper').style.display = 'none';
+      document.getElementById('successMessage').classList.add('show');
+      document.getElementById('successMessage').parentElement.style.display = 'block';
+      
+      // Clear cart
+      localStorage.removeItem('cart');
+      
+      // Scroll to top
+      window.scrollTo(0, 0);
+    }
+  </script>
+</body>
+</html>
